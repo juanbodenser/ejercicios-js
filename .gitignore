@@ -1,0 +1,16 @@
+# dependencias
+node_modules/
+
+# archivos sensibles
+.env
+
+# sistema
+.DS_Store
+Thumbs.db
+
+# editor
+.vscode/
+
+# builds
+dist/
+build/
