@@ -78,46 +78,150 @@ let usuarios = [
     { nombre: "Ana", edad: 16, tieneEntrada: true },
     { nombre: "Luis", edad: 25, tieneEntrada: false },
     { nombre: "José", edad: 19, tieneEntrada: true },
-    // Nuevos objetos añadidos:
     { nombre: "Elena", edad: 42, tieneEntrada: false },
     { nombre: "Marcos", edad: 15, tieneEntrada: true },
     { nombre: "Sofía", edad: 28, tieneEntrada: true },
     { nombre: "Ricardo", edad: 64, tieneEntrada: false },
-    { nombre: "Lucía", edad: 22, tieneEntrada: true }
+    { nombre: "Lucía", edad: 22, tieneEntrada: true },
+    { nombre: "Carlos", edad: 36, tieneEntrada: true },
+    { nombre: "Marta", edad: 29, tieneEntrada: true },
+    { nombre: "Pablo", edad: 17, tieneEntrada: false },
+    { nombre: "Laura", edad: 31, tieneEntrada: true },
+    { nombre: "Diego", edad: 14, tieneEntrada: true },
+    { nombre: "Beatriz", edad: 45, tieneEntrada: true },
+    { nombre: "Jorge", edad: 18, tieneEntrada: false },
+    { nombre: "Clara", edad: 55, tieneEntrada: true },
+    { nombre: "Raúl", edad: 12, tieneEntrada: true },
+    { nombre: "Irene", edad: 33, tieneEntrada: false },
+    { nombre: "Sergio", edad: 20, tieneEntrada: true },
+    { nombre: "Nuria", edad: 39, tieneEntrada: true }
 ];
 
-function analizarUsuarios (usuarios) {
-    let puedenEntrar = 0;
-    let entranVIP = 0;
-    let noPuedenEntrar = 0;
+// function analizarUsuarios (usuarios) {
+//     let puedenEntrar = 0;
+//     let entranVIP = 0;
+//     let noPuedenEntrar = 0;
 
-    for (let i = 0; i < usuarios.length; i++) {
-        let usuario = usuarios[i];
+//     for (let i = 0; i < usuarios.length; i++) {
+//         let usuario = usuarios[i];
 
-        if (!usuario.tieneEntrada) {
-            noPuedenEntrar++;
-        } else if (usuario.edad < 18) {
-            noPuedenEntrar++;
-        } else if (usuario.edad >= 30) {
-            entranVIP++;
-            puedenEntrar++;
-        } else  {
-            puedenEntrar++;
-        };
-    };
+//         if (!usuario.tieneEntrada) {
+//             noPuedenEntrar++;
+//         } else if (usuario.edad < 18) {
+//             noPuedenEntrar++;
+//         } else if (usuario.edad >= 30) {
+//             entranVIP++;
+//             puedenEntrar++;
+//         } else  {
+//             puedenEntrar++;
+//         };
+//     };
 
-    return {
-        puedenEntrar,
-        entranVIP,
-        noPuedenEntrar
-    };
+//     return {
+//         puedenEntrar,
+//         entranVIP,
+//         noPuedenEntrar
+//     };
+// }
+
+// const { puedenEntrar, entranVIP, noPuedenEntrar } = analizarUsuarios(usuarios);
+
+// const resultado = usuarios.reduce((acc,usuario) => {
+
+//     if (!usuario.tieneEntrada) {
+//         acc.noPuedenEntrar++;
+//     } else if (usuario.edad < 18) {
+//         acc.noPuedenEntrar++;
+//     } else if (usuario.edad >= 30) {
+//         acc.entranVIP++;
+//         acc.puedenEntrar++;
+//     } else {
+//         acc.puedenEntrar++;
+//     }
+
+//     return acc;
+
+// }, {
+//     puedenEntrar: 0,
+//     entranVIP: 0,
+//     noPuedenEntrar: 0
+// });
+
+// const {puedenEntrar, entranVIP, noPuedenEntrar} = resultado;
+
+// const entranONo = usuarios.reduce((acc, usuario) => {
+
+//     if (!usuario.tieneEntrada || usuario.edad < 18) {
+//         acc.noPuedenEntrar++;
+//         return acc;
+//     }
+
+//     acc.puedenEntrar++;
+
+//     if (usuario.edad >= 30) {
+//         acc.entranVIP++;
+//         acc.vipNombres.push(usuario.nombre);
+//     }
+
+//     return acc;
+
+// }, {
+//     puedenEntrar: 0,
+//     entranVIP: 0,
+//     noPuedenEntrar: 0,
+//     vipNombres: []
+// });
+
+// const { puedenEntrar, entranVIP, noPuedenEntrar, vipNombres } = entranONo;
+
+// const formatText = 
+//     `*En total entran*: ${puedenEntrar}
+//     Entradas VIP: ${entranVIP}
+//     Denegadas: ${noPuedenEntrar}
+//     VIP nombres: ${vipNombres.join(", ")}`;
+
+// console.log(formatText);
+
+function usuariosValidos (usuarios) {
+    const validos = usuarios.filter(u => u.edad >= 18 && u.tieneEntrada);
+    return validos;
 }
 
-const { puedenEntrar, entranVIP, noPuedenEntrar } = analizarUsuarios(usuarios);
+function usuariosVip (validos) {
+    const vip = validos.filter(u => u.edad >= 30);
+    return vip;
+}
 
-const formatText = 
-    `*En total entran*: ${puedenEntrar}
-    Entradas VIP: ${entranVIP}
-    Denegadas: ${noPuedenEntrar}`;
+function estadisticas(usuarios) {
+    const validos = usuariosValidos(usuarios);
+    const vip = usuariosVip(validos);
+    const nombreVips = vip.map(n => n.nombre).join(", ");
+    const totalUsuarios = usuarios.length;
+    const usuariosDenegados = totalUsuarios - validos.length;
+    
+    return {
+        validos: validos.length,
+        vip: vip.length,
+        nombreVips: nombreVips,
+        totalUsuarios,
+        usuariosDenegados
+    }
+}
 
-console.log(formatText);
+function crearTextoEstadisticas(usuarios) {
+    const { validos, vip, nombreVips, totalUsuarios, usuariosDenegados } = estadisticas(usuarios);
+    const texto = `Total de usuarios recibidos: ${totalUsuarios}.
+    De los cuales:
+    Pueden entrar: ${validos}.
+    VIP: ${vip}.
+    Nombre de los VIPs: ${nombreVips}.
+    Denegados ${usuariosDenegados}`
+    return texto;
+}
+
+function mostrarEstadisticas (usuarios) {
+    const texto = crearTextoEstadisticas(usuarios);
+    console.log(texto)
+}
+
+mostrarEstadisticas(usuarios);
